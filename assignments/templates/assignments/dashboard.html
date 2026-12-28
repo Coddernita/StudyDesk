@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyDesk | Dashboard</title>
+</head>
+
+<body>
+
+    <h1>Welcome to StudyDesk</h1>
+
+    <p>Your personal student assignment tracker.</p>
+
+    <h2>My Assignments</h2>
+
+    {% if assignments %}
+
+        {% for assignment in assignments %}
+
+            <div>
+                <h3>{{ assignment.title }}</h3>
+
+                <p>Course: {{ assignment.course_code }}</p>
+
+                <p>Due Date: {{ assignment.due_date }}</p>
+
+                <p>Priority: {{ assignment.priority }}</p>
+
+                <p>Status: {{ assignment.status }}</p>
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You haven't added any assignments yet.</p>
+
+    {% endif %}
+
+</body>
+</html>
